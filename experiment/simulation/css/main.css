@@ -1,1 +1,275 @@
-/* You CSS goes in here */
+:root {
+  color-scheme: light;
+  font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+  color: #233144;
+  background: #f3f6fa;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.simulator-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 4px 0 8px;
+  color: #17365d;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.page-header p {
+  margin: 0;
+  max-width: 760px;
+}
+
+.eyebrow {
+  color: #586d84;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.controls,
+.operation-panel,
+.panel,
+.state-legend {
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid #d5deea;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(22 46 79 / 6%);
+}
+
+.controls,
+.operation-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  color: #384b62;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input,
+select {
+  min-height: 40px;
+  min-width: 110px;
+  padding: 7px 10px;
+  border: 1px solid #9eacbd;
+  border-radius: 5px;
+  color: #233144;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 3px solid #8cc8f3;
+  outline-offset: 2px;
+}
+
+.button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #1c6595;
+  border-radius: 5px;
+  color: #fff;
+  background: #176f9f;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: #105777;
+}
+
+.button-secondary {
+  color: #29445f;
+  background: #edf3f8;
+  border-color: #9eacbd;
+}
+
+.button-secondary:hover {
+  background: #dce8f2;
+}
+
+h2 {
+  margin: 0 0 12px;
+  color: #17365d;
+  font-size: 1.2rem;
+}
+
+.operation-panel h2 {
+  margin-bottom: 14px;
+}
+
+.status {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid #27936b;
+  background: #eff9f4;
+}
+
+.status-error {
+  border-left-color: #b42318;
+  color: #8e1b14;
+  background: #fff2f0;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+  gap: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+thead th {
+  color: #324c68;
+  background: #f2f6fa;
+  font-size: 0.88rem;
+}
+
+.state {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.state-M {
+  color: #a42e25;
+  background: #fff0ee;
+}
+
+.state-E {
+  color: #855300;
+  background: #fff6d8;
+}
+
+.state-S {
+  color: #17613c;
+  background: #e8f7ed;
+}
+
+.state-I {
+  color: #5a6674;
+  background: #edf0f3;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px 14px;
+  margin: 0;
+}
+
+.stats div {
+  display: contents;
+}
+
+.stats dt,
+.stats dd {
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.stats dd {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-value {
+  margin: 14px 0 0;
+}
+
+.empty {
+  padding: 18px;
+  color: #586d84;
+  text-align: center;
+}
+
+.model-note {
+  color: #53667c;
+  font-size: 0.9rem;
+}
+
+.state-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.state-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .simulator-page {
+    padding: 20px 12px 32px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .controls,
+  .operation-controls {
+    align-items: stretch;
+  }
+
+  .controls > *,
+  .operation-controls > * {
+    flex: 1 1 130px;
+  }
+}

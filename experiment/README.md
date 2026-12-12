@@ -1,3 +1,68 @@
+# Cache Coherence: Snooping Protocols (MSI and MESI)
+
+## Experiment Overview
+
+This experiment implements interactive simulations of the MSI (Modified-Shared-Invalid) and MESI (Modified-Exclusive-Shared-Invalid) cache-coherence protocols. Students can issue processor reads and writes, inspect cache states and values, and follow snooped bus transactions and dirty-data interventions.
+
+### Learning Objectives
+
+Students will be able to:
+1. Understand the MSI and MESI cache-coherence protocols and their states
+2. Analyze state transitions in response to processor operations
+3. Evaluate the performance implications of cache coherence protocols
+4. Identify bus transactions and their role in maintaining coherence
+5. Apply knowledge of cache coherence to optimize parallel programs
+
+### Experiment Features
+
+- **Interactive Protocol Controls**: Select MSI or MESI, configure two to four processors, and issue reads and writes
+- **Live Cache Monitoring**: View cache contents and states for every configured processor
+- **Transaction Logging**: Review bus requests, state changes, values, and dirty-data transfers
+- **Activity Metrics**: Track bus requests, cache hits and misses, interventions, and modeled memory write-backs
+- **Mobile-Responsive Design**: Optimized for both desktop and mobile devices
+
+### Technical Implementation
+
+The simulation is implemented using:
+- **HTML5**: Semantic structure and accessibility
+- **CSS3**: Mobile-first responsive design with Virtual Labs color scheme
+- **Vanilla JavaScript modules**: Shared MSI/MESI transition logic and an accessible browser interface
+- **SVG Graphics**: Interactive state transition diagrams
+
+### File Structure
+
+```
+experiment/
+├── aim.md                    # Experiment objectives
+├── experiment-name.md        # Experiment title
+├── theory.md                # Theoretical background
+├── procedure.md             # Step-by-step instructions
+├── references.md            # Citations and further reading
+├── contributors.md          # Team information
+├── pretest.json            # Pre-experiment assessment (10 questions)
+├── posttest.json           # Post-experiment assessment (10 questions)
+├── simulation/
+│   ├── index.html          # Main simulation interface
+│   ├── css/
+│   │   └── main.css        # Responsive styling
+│   ├── js/
+│   │   ├── main.js         # Interactive simulation interface
+│   │   └── protocol.js     # MSI/MESI protocol state machine
+│   └── images/             # Simulation assets
+└── images/                 # Documentation images
+```
+
+### Contributors
+
+**Subject Matter Expert:**
+- Dr. V Prem Prakash (Dayalbagh Educational Institute)
+
+**Developers:**
+- Vivank Tyagi (Dayalbagh Educational Institute)
+- Sant Saran Vuppuluri (Dayalbagh Educational Institute)
+
+---
+
 # Steps to Create an Experiment
 Welcome to the experiment development process for developers involved in the Virtual Labs project. This guide will help you create an experiment designed to explain the lab topic. 
 

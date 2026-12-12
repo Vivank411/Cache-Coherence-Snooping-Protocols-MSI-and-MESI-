@@ -2,38 +2,174 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "In MESI, P0 reads X when no other cache contains it. What state does P0 enter?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Modified",
+        "b": "Shared",
+        "c": "Exclusive",
+        "d": "Invalid"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
-      },
-      "correctAnswer": "a",
-      "difficulty": "beginner"
-    },
-    {
-      "question": "This is a Sample Question 2?",
-      "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
-      },
-      "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. P0 only performed a read, so the line is clean, not Modified.",
+        "b": "Incorrect. Shared is entered on a read miss in MESI only when another cache already holds a valid copy.",
+        "c": "Correct. The block is clean and exclusively cached, so P0 enters E.",
+        "d": "Incorrect. After completing the read miss, P0 holds a valid copy."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
+    },
+    {
+      "question": "P0 holds a cache line in Exclusive state and writes to it. What happens?",
+      "answers": {
+        "a": "BusRd is issued",
+        "b": "BusUpgr is issued",
+        "c": "It changes silently to Modified",
+        "d": "It becomes Shared"
+      },
+      "explanations": {
+        "a": "Incorrect. P0 already holds the block.",
+        "b": "Incorrect. No other cache holds a copy, so no upgrade invalidation is needed.",
+        "c": "Correct. E-to-M is a local transition and needs no bus transaction.",
+        "d": "Incorrect. Writing makes the copy dirty (Modified), not Shared."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens when P1 reads a block held in Modified state by P0?",
+      "answers": {
+        "a": "P0 remains M",
+        "b": "P0 downgrades to S and supplies dirty data",
+        "c": "P0 becomes E",
+        "d": "P1 remains I"
+      },
+      "explanations": {
+        "a": "Incorrect. P0 cannot remain M while P1 also acquires a valid copy.",
+        "b": "Correct. The dirty owner intervenes and both caches hold clean shared copies after the modeled transfer.",
+        "c": "Incorrect. Two caches will hold the block, so P0 cannot be Exclusive.",
+        "d": "Incorrect. P1 finishes its read in Shared state with the latest data."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why is BusUpgr needed in MSI?",
+      "answers": {
+        "a": "To obtain read permission",
+        "b": "To invalidate other shared copies before writing",
+        "c": "To reset main memory",
+        "d": "To convert I to S"
+      },
+      "explanations": {
+        "a": "Incorrect. The processor already holds read permission in Shared state.",
+        "b": "Correct. The requester already holds the block but needs exclusive write ownership.",
+        "c": "Incorrect. BusUpgr operates on cached shared copies, not resetting main memory.",
+        "d": "Incorrect. Converting I to S uses BusRd."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "When can a MESI cache enter Exclusive state after a read?",
+      "answers": {
+        "a": "When another cache has M",
+        "b": "When no other cache holds a valid copy",
+        "c": "When all caches are Shared",
+        "d": "Whenever a write occurs"
+      },
+      "explanations": {
+        "a": "Incorrect. If another cache has M, it intervenes and both end in S.",
+        "b": "Correct. The requester must establish that no other cache has a valid copy.",
+        "c": "Incorrect. If other caches hold S, the requester also enters S.",
+        "d": "Incorrect. Writes transition the line to Modified (M), not Exclusive (E)."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which state indicates a clean copy that may be shared?",
+      "answers": {
+        "a": "Modified",
+        "b": "Exclusive",
+        "c": "Shared",
+        "d": "Invalid"
+      },
+      "explanations": {
+        "a": "Incorrect. Modified indicates a dirty exclusive copy.",
+        "b": "Incorrect. Exclusive indicates a clean copy held by only one cache.",
+        "c": "Correct. Shared is a clean potentially replicated state.",
+        "d": "Incorrect. Invalid means no valid copy is cached."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the result of a BusRdX snooped by another cache holding S?",
+      "answers": {
+        "a": "It remains S",
+        "b": "It becomes M",
+        "c": "It becomes I",
+        "d": "It becomes E"
+      },
+      "explanations": {
+        "a": "Incorrect. Under write-invalidate protocols, shared copies cannot remain valid during another processor's write.",
+        "b": "Incorrect. Only the requesting writer becomes M.",
+        "c": "Correct. BusRdX invalidates other cached copies.",
+        "d": "Incorrect. Another cache cannot enter E when a writer takes ownership."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which protocol introduces the Exclusive state?",
+      "answers": {
+        "a": "MSI",
+        "b": "MESI",
+        "c": "Neither",
+        "d": "Both"
+      },
+      "explanations": {
+        "a": "Incorrect. MSI only has Modified, Shared, and Invalid.",
+        "b": "Correct. MESI extends MSI with Exclusive.",
+        "c": "Incorrect. MESI includes the Exclusive state.",
+        "d": "Incorrect. Only MESI includes Exclusive between the two."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the primary purpose of cache invalidation?",
+      "answers": {
+        "a": "Increase cache capacity",
+        "b": "Prevent stale cached copies from being used",
+        "c": "Increase memory size",
+        "d": "Reduce processor count"
+      },
+      "explanations": {
+        "a": "Incorrect. Invalidation frees or marks stale lines invalid rather than expanding hardware capacity.",
+        "b": "Correct. Invalidation removes permission to use outdated copies.",
+        "c": "Incorrect. Main memory capacity is unaffected.",
+        "d": "Incorrect. Processor count is fixed by system hardware."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why should MSI and MESI comparisons use identical instruction sequences?",
+      "answers": {
+        "a": "To improve graphics",
+        "b": "To ensure a fair comparison of protocol behaviour",
+        "c": "To increase memory capacity",
+        "d": "To remove cache misses"
+      },
+      "explanations": {
+        "a": "Incorrect. Workload consistency is for experimental validity, not graphics.",
+        "b": "Correct. Identical workloads allow differences to be attributed to protocol behaviour.",
+        "c": "Incorrect. Workloads do not change memory capacity.",
+        "d": "Incorrect. Cold misses still occur regardless of comparing protocols."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
     }
   ]
 }

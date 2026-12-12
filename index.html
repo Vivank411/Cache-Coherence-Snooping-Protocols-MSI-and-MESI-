@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cache Coherence: Snooping Protocols (MSI and MESI) — Virtual Labs</title>
+  <link rel="shortcut icon" href="./assets/images/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/vlabs.css" />
+</head>
+<body class="vlabs-page">
+  <!-- Official Virtual Labs Header -->
+  <header class="vlabs-header sticky-top bg-white">
+    <nav class="vlabs-navbar">
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="navbar-toggler"
+        aria-expanded="false"
+        aria-controls="vlabs-sidebar"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+
+      <div class="vlabs-logo-wrap">
+        <a href="https://vlab.co.in" target="_blank" rel="noopener noreferrer" class="navbar-brand" aria-label="Virtual Labs Home">
+          <img src="./assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs - Ministry of Education" class="vlabs-logo" />
+        </a>
+      </div>
+
+      <div id="headerNavbar" class="header-navbar-actions">
+        <a href="#feedback" class="v-button header-action-btn">Feedback</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Page Body -->
+  <div class="vlabs-page-main">
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="#aim">Computer Science and Engineering</a>
+      <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+      <a href="#theory">Computer Organization and Architecture Virtual Laboratory</a>
+      <span class="crumb-sep" aria-hidden="true">&rsaquo;</span>
+      <a href="#aim">Experiments</a>
+    </nav>
+
+    <!-- Two-Column Sidebar + Content Shell -->
+    <div class="vlabs-main-row">
+      <aside id="vlabs-sidebar" class="sidebar nav-menu" aria-label="Experiment Sections">
+        <nav id="sidebar-nav">
+          <div class="nav-menu-body"><a href="#aim" data-section="aim" class="sidebar-link current-item">Aim</a></div>
+          <div class="nav-menu-body"><a href="#theory" data-section="theory" class="sidebar-link">Theory</a></div>
+          <div class="nav-menu-body"><a href="#pretest" data-section="pretest" class="sidebar-link">Pretest</a></div>
+          <div class="nav-menu-body"><a href="#procedure" data-section="procedure" class="sidebar-link">Procedure</a></div>
+          <div class="nav-menu-body"><a href="#simulation" data-section="simulation" class="sidebar-link">Simulation</a></div>
+          <div class="nav-menu-body"><a href="#posttest" data-section="posttest" class="sidebar-link">Posttest</a></div>
+          <div class="nav-menu-body"><a href="#references" data-section="references" class="sidebar-link">References</a></div>
+          <div class="nav-menu-body"><a href="#contributors" data-section="contributors" class="sidebar-link">Contributors</a></div>
+          <div class="nav-menu-body"><a href="#feedback" data-section="feedback" class="sidebar-link">Feedback</a></div>
+        </nav>
+      </aside>
+
+      <main class="vlabs-page-content markdown-body" tabindex="-1">
+        <div class="text-center fix-spacing exp-main-heading">
+          <h2>Cache Coherence: Snooping Protocols (MSI and MESI)</h2>
+        </div>
+        <div id="vlabs-content">
+          <!-- Dynamic section content rendered by js/app.js -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Official Virtual Labs Footer -->
+  <footer class="vlabs-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="vlabs-footer-sect-name">Community Links</span>
+        <a href="https://www.sakshat.ac.in/" target="_blank" rel="noopener noreferrer">Sakshat Portal</a>
+        <a href="http://outreach.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">Outreach Portal</a>
+        <a href="https://vlab.co.in/faq" target="_blank" rel="noopener noreferrer">FAQ: Virtual Labs</a>
+      </div>
+      <div class="footer-col">
+        <span class="vlabs-footer-sect-name">Contact Us</span>
+        <span>Phone: General Information: 011-26582050</span>
+        <span>Email: support@vlabs.ac.in</span>
+      </div>
+      <div class="footer-col">
+        <span class="vlabs-footer-sect-name">Follow Us</span>
+        <div class="social-links">
+          <a href="https://twitter.com/TheVirtualLabs" target="_blank" rel="noopener noreferrer" style="background:#55acee;" aria-label="Twitter">X</a>
+          <a href="https://www.facebook.com/Virtual-Labs-IIT-Delhi-301510159983871/" target="_blank" rel="noopener noreferrer" style="background:#3b5998;" aria-label="Facebook">f</a>
+          <a href="https://www.youtube.com/watch?v=asxRaOgk6a0" target="_blank" rel="noopener noreferrer" style="background:#e52d27;" aria-label="YouTube">▶</a>
+          <a href="https://in.linkedin.com/in/virtual-labs-008ba9136" target="_blank" rel="noopener noreferrer" style="background:#2867B2;" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-license">
+      <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank" rel="noopener noreferrer">AGPL 3.0</a>
+      &nbsp;&amp;&nbsp;
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons (CC BY-NC-SA 4.0)</a>
+    </div>
+  </footer>
+
+  <script src="./js/content-data.js" defer></script>
+  <script src="./js/diagrams.js" defer></script>
+  <script src="./js/quiz.js" defer></script>
+  <script src="./js/feedback.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

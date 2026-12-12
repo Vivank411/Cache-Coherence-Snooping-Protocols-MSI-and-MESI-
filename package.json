@@ -1,0 +1,21 @@
+{
+  "name": "cache-coherence-virtual-lab",
+  "version": "1.0.0",
+  "description": "Virtual Labs Experiment: Cache Coherence Snooping Protocols (MSI and MESI)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "keywords": [
+    "virtual-labs",
+    "cache-coherence",
+    "msi",
+    "mesi",
+    "snooping-protocol",
+    "computer-architecture"
+  ],
+  "author": "Vivank Tyagi",
+  "license": "AGPL-3.0-only"
+}

@@ -1,13 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Add CSS at the head of HTML file -->
-    <link rel="stylesheet" href="./css/main.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Interactive MSI and MESI cache-coherence snooping simulator." />
+  <title>MSI and MESI Cache Coherence Simulator</title>
+  <link rel="stylesheet" href="./css/main.css" />
 </head>
 <body>
-		<!-- Your code goes here-->
-
-	<!-- Add JS at the bottom of HTML file --> 
-        <script src="./js/main.js"></script>
+  <main class="simulator-page">
+    <header class="page-header">
+      <p class="eyebrow">Virtual Labs · Computer Organization and Architecture</p>
+      <h1>Cache Coherence: MSI and MESI</h1>
+      <p>Run processor reads and writes, then inspect cache states, snooped bus requests, and dirty-data transfers.</p>
+    </header>
+    <div id="simulator" aria-live="off"></div>
+    <section class="state-legend" aria-label="Cache state definitions">
+      <h2>Cache-state key</h2>
+      <ul>
+        <li><span class="state state-M">M</span> Modified: sole dirty copy</li>
+        <li><span class="state state-E">E</span> Exclusive: sole clean copy (MESI)</li>
+        <li><span class="state state-S">S</span> Shared: clean copy, possibly replicated</li>
+        <li><span class="state state-I">I</span> Invalid: no usable copy</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>

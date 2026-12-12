@@ -2,38 +2,174 @@
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "What is the primary purpose of cache memory?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Increase processor clock speed",
+        "b": "Reduce average memory access time",
+        "c": "Replace main memory",
+        "d": "Increase storage capacity"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. Cache memory stores frequently accessed items closer to the CPU rather than changing the clock frequency.",
+        "b": "Correct. Cache stores frequently accessed information to reduce memory access latency.",
+        "c": "Incorrect. Cache works alongside main memory as a smaller, faster level in the hierarchy.",
+        "d": "Incorrect. Cache capacity is small; main memory and secondary storage provide larger capacity."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What problem does cache coherence address?",
+      "answers": {
+        "a": "CPU overheating",
+        "b": "Inconsistent copies of shared data",
+        "c": "Disk fragmentation",
+        "d": "Instruction decoding"
+      },
+      "explanations": {
+        "a": "Incorrect. Thermal management handles overheating, not cache coherence.",
+        "b": "Correct. Cache coherence ensures consistent values across multiple processor caches.",
+        "c": "Incorrect. Disk fragmentation is a secondary-storage file-system issue.",
+        "d": "Incorrect. Instruction decoding is handled by the processor front-end pipeline."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does snooping mean in cache-coherence protocols?",
+      "answers": {
+        "a": "Monitoring shared bus transactions",
+        "b": "Deleting cache entries randomly",
+        "c": "Increasing memory capacity",
+        "d": "Scheduling CPU instructions"
+      },
+      "explanations": {
+        "a": "Correct. Cache controllers monitor bus transactions and react to relevant requests.",
+        "b": "Incorrect. Cache controllers update or invalidate lines deterministically based on bus events, not randomly.",
+        "c": "Incorrect. Snooping coordinates existing cache state rather than expanding memory size.",
+        "d": "Incorrect. Instruction scheduling is performed by the CPU/compiler."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "How many states are present in MSI?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "Two",
+        "b": "Three",
+        "c": "Four",
+        "d": "Five"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Incorrect. MSI uses three states.",
+        "b": "Correct. MSI has Modified, Shared and Invalid states.",
+        "c": "Incorrect. Four states correspond to MESI (which adds Exclusive).",
+        "d": "Incorrect. Five states correspond to protocols such as MOESI or MESIF."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the additional state introduced in MESI?",
+      "answers": {
+        "a": "Dirty",
+        "b": "Pending",
+        "c": "Exclusive",
+        "d": "Reserved"
+      },
+      "explanations": {
+        "a": "Incorrect. Dirty data is already represented by the Modified (M) state.",
+        "b": "Incorrect. Pending is not one of the four MESI states.",
+        "c": "Correct. MESI adds Exclusive to the three MSI states.",
+        "d": "Incorrect. Reserved is not a MESI coherence state."
       },
       "correctAnswer": "c",
       "difficulty": "beginner"
+    },
+    {
+      "question": "Which MSI state represents a dirty cache line?",
+      "answers": {
+        "a": "Invalid",
+        "b": "Shared",
+        "c": "Modified",
+        "d": "Exclusive"
+      },
+      "explanations": {
+        "a": "Incorrect. Invalid means the line does not hold valid data.",
+        "b": "Incorrect. Shared holds a clean copy consistent with main memory.",
+        "c": "Correct. Modified represents a valid dirty copy.",
+        "d": "Incorrect. Exclusive is a clean state introduced in MESI, not MSI."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does BusRd represent?",
+      "answers": {
+        "a": "Write request",
+        "b": "Read request",
+        "c": "Cache reset",
+        "d": "Memory deletion"
+      },
+      "explanations": {
+        "a": "Incorrect. Write requests without a valid copy use BusRdX, and shared upgrades use BusUpgr.",
+        "b": "Correct. BusRd requests a cache block for reading.",
+        "c": "Incorrect. BusRd does not reset caches.",
+        "d": "Incorrect. BusRd fetches a block rather than deleting memory."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the purpose of BusRdX?",
+      "answers": {
+        "a": "Request exclusive ownership for writing",
+        "b": "Read-only access",
+        "c": "Reset all caches",
+        "d": "Refresh the processor"
+      },
+      "explanations": {
+        "a": "Correct. BusRdX obtains a block with exclusive write permission.",
+        "b": "Incorrect. Read-only access uses BusRd.",
+        "c": "Incorrect. BusRdX invalidates other copies of the requested block so the requester can write, not reset all caches.",
+        "d": "Incorrect. BusRdX is a coherence bus transaction, not a processor refresh."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What happens when a processor writes to a Shared MSI block?",
+      "answers": {
+        "a": "It remains Shared",
+        "b": "It becomes Invalid",
+        "c": "It issues BusUpgr and becomes Modified",
+        "d": "It becomes Exclusive"
+      },
+      "explanations": {
+        "a": "Incorrect. Writing to a Shared block changes ownership to Modified.",
+        "b": "Incorrect. Other caches holding the block become Invalid; the writing cache becomes Modified.",
+        "c": "Correct. A Shared cache must invalidate other copies before modifying the block.",
+        "d": "Incorrect. MSI does not have an Exclusive state."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the main advantage of MESI over MSI?",
+      "answers": {
+        "a": "It removes main memory",
+        "b": "It eliminates all bus transactions",
+        "c": "It can avoid an upgrade transaction through E-to-M",
+        "d": "It requires no cache memory"
+      },
+      "explanations": {
+        "a": "Incorrect. Main memory is still required in MESI.",
+        "b": "Incorrect. MESI still issues BusRd, BusRdX, and BusUpgr when needed.",
+        "c": "Correct. An Exclusive clean line can transition to Modified silently.",
+        "d": "Incorrect. MESI is a cache coherence protocol for processor caches."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
     }
   ]
 }
