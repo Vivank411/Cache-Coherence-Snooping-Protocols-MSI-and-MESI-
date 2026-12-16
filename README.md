@@ -12,7 +12,7 @@ This Virtual Labs experiment demonstrates cache coherence in shared-memory multi
 
 | | |
 | :--- | :--- |
-| **Name of Developer** | Vivank Tyagi |
+| **Name of Developer** | Vivank Tyagi & Sant Saran Vuppuluri |
 | **Institute** | Dayalbagh Educational Institute, Agra |
 | **Department** | Electrical Engineering |
 
