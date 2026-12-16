@@ -1,4 +1,5 @@
-import { applyOperation, createInitialState } from './protocol.js';
+(() => {
+const { applyOperation, createInitialState } = globalThis.CacheCoherence;
 
 const root = document.getElementById('simulator');
 const stateNames = { M: 'Modified', E: 'Exclusive', S: 'Shared', I: 'Invalid' };
@@ -165,6 +166,7 @@ function setStatus(message, isError = false) {
 
 function perform(operation, value) {
   const processorIndex = Number(root.querySelector('#processor').value);
+  const writeValue = root.querySelector('#write-value').value;
   try {
     simulation = applyOperation(simulation, processorIndex, operation, value);
   } catch (error) {
@@ -174,8 +176,10 @@ function perform(operation, value) {
 
   const latest = simulation.history[simulation.history.length - 1];
   const detail = operation === 'read' ? `read X = ${latest.value}` : `wrote X = ${latest.value}`;
-  setStatus(`${latest.processor} ${detail}. ${latest.previousState} → ${latest.state}; bus: ${latest.bus}.`);
   render();
+  root.querySelector('#processor').value = String(processorIndex);
+  root.querySelector('#write-value').value = writeValue;
+  setStatus(`${latest.processor} ${detail}. ${latest.previousState} → ${latest.state}; bus: ${latest.bus}.`);
 }
 
 function resetSimulation() {
@@ -185,3 +189,4 @@ function resetSimulation() {
 }
 
 if (root) render();
+})();

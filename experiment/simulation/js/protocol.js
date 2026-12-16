@@ -1,7 +1,8 @@
+(() => {
 const VALID_PROTOCOLS = new Set(['MSI', 'MESI']);
 const VALID_OPERATIONS = new Set(['read', 'write']);
 
-export function createInitialState(protocol = 'MSI', processorCount = 2, memoryValue = '10') {
+function createInitialState(protocol = 'MSI', processorCount = 2, memoryValue = '10') {
   if (!VALID_PROTOCOLS.has(protocol)) {
     throw new TypeError(`Unsupported protocol: ${protocol}`);
   }
@@ -18,7 +19,7 @@ export function createInitialState(protocol = 'MSI', processorCount = 2, memoryV
   };
 }
 
-export function applyOperation(state, processorIndex, operation, writeValue) {
+function applyOperation(state, processorIndex, operation, writeValue) {
   if (!Number.isInteger(processorIndex) || processorIndex < 0 || processorIndex >= state.caches.length) {
     throw new RangeError('Processor index is outside the configured cache array.');
   }
@@ -113,3 +114,6 @@ export function applyOperation(state, processorIndex, operation, writeValue) {
   next.history.push(entry);
   return next;
 }
+
+globalThis.CacheCoherence = Object.freeze({ createInitialState, applyOperation });
+})();

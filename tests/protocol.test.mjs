@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyOperation, createInitialState } from '../experiment/simulation/js/protocol.js';
+import '../experiment/simulation/js/protocol.js';
+const { applyOperation, createInitialState } = globalThis.CacheCoherence;
 
 test('MSI shared writes invalidate peer copies and dirty reads return the latest value', () => {
   let state = createInitialState('MSI', 2, '10');

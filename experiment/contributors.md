@@ -2,7 +2,7 @@
 
 | SNo. |        Name         |          Email           |   Institute    |
 | :--: | :-----------------: | :----------------------: | :------------: |
-|  1   | Dr. V Prem Prakash | vpremprakash@dei.ac.in  | Dayalbagh Educational Institute |
+|  1   | Dr. V. Prem Prakash | vpremprakash@dei.ac.in  | Dayalbagh Educational Institute |
 
 ### Developers
 

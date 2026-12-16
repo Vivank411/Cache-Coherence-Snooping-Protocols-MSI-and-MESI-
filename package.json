@@ -17,5 +17,8 @@
     "computer-architecture"
   ],
   "author": "Vivank Tyagi",
-  "license": "AGPL-3.0-only"
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@virtual-labs/buildexp": "^2.1.0"
+  }
 }
